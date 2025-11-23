@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hoja de Trabajo JS Cristian </title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(to bottom, #59abf8, #9cffc7);
+    background-attachment: fixed;
+}
+
+/* Contenedor general */
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-box {
+    background: linear-gradient(to right, #003cff, #0099ff);
+    padding: 35px;
+    color: white;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.header-box h1 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.header-box small {
+    opacity: 0.9;
+}
+
+.header-teacher {
+    background: white;
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.menu-container {
+    background: #000;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.nav-tabs {
+    border-bottom: none;
+}
+
+.nav-tabs .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 10px 18px;
+    margin-right: 5px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    background: #333 !important;
+    color: #fff !important;
+}
+
+.nav-tabs .nav-link.active {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+.tab-content {
+    min-height: calc(100vh - 260px);
+    padding-bottom: 40px;
+}
+/* ======== TARJETAS (EJERCICIOS) ======== */
+.exercise {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #d9d9d9;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.exercise:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.exercise h5 {
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* ======== CONTENEDOR DE RESULTADOS ======== */
+.output {
+    background: #f2f5f7;
+    border: 1px dashed #c4ccd4;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 40px;
+    font-size: 15px;
+    color: #333;
+    animation: fadein .4s ease;
+}
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== INPUTS ======== */
+
+input.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid #ced4da;
+    transition: .2s;
+}
+
+input.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0px 0px 8px rgba(0,123,255,0.4);
+}
+
+/* ======== BOTONES ======== */
+.btn {
+    border-radius: 10px !important;
+    font-weight: 700;
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary {
+    background-color: #006aff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0057d6;
+}
+
+.btn-success {
+    background-color: #0f9d48;
+}
+
+.btn-warning {
+    color: #fff;
+    background-color: #ff9800;
+    border: none;
+}
+
+.btn-info {
+    background-color: #00bcd4;
+    border: none;
+}
+/* ======== TÍTULOS DE SECCIÓN ======== */
+h3 {
+    font-weight: 900;
+    font-size: 28px;
+    color: #004d40;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+/* ======== ESPACIADO ENTRE COLUMNAS ======== */
+.row.g-2 {
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+  <div class="container container-wide py-4">
+    <div class="app-header d-flex align-items-center justify-content-between">
+      <div>
+        <h2 class="mb-0">Hoja de Trabajo JavaScript Cristian</h2>
+        <div class="small-muted">Interfaz con Bootstrap — resultados en pantalla — ejercicios por grupos</div>
+      </div>
+      <div class="text-end">
+        <span class="badge bg-light text-dark">Profesor: Inge Tulio</span>
+      </div>
+    </div>
+
+    <!-- Nav tabs -->
+     <ul class="nav nav-tabs">
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#salidas" type="button">Salidas</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#variables" type="button">Variables</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#funciones" type="button">Funciones</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#condicionales" type="button">Condicionales</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#ciclos" type="button">Ciclos</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#objetos" type="button">Objetos</button>
+      </li>
+      <li class="nav-item me-1" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#arrays" type="button">Arrays</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#arrays_obj" type="button">Arrays de objetos</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- ================= SALIDAS ================= -->
+      <div class="tab-pane fade show active" id="salidas">
+        <div class="row">
+          <div class="col-12 col-lg-8">
+            <h4 class="group-title">Salidas a pantalla</h4>
+
+            <!-- Ejercicio 1: mensaje de bienvenida -->
+            <div class="card p-3 exercise">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h5>1. Mensaje de bienvenida</h5>
+                  <div class="small-muted">Muestra un mensaje de bienvenida en la página.</div>
+                </div>
+                <span class="badge bg-light text-dark names-badge">Ejemplo: Nahum</span>
+              </div>
+              <hr>
+              <div>
+                <div class="mb-2"><input id="sal1_name" class="form-control" placeholder="Escribe tu nombre (ej. Nahum)"></div>
+                <button class="btn btn-primary btn-run" onclick="sal1_bienvenida()">Mostrar</button>
+                <div class="mt-2 output" id="sal1_out"></div>
+              </div>
+            </div>
+
+            <!-- Ejercicio 2: suma de dos números -->
+            <div class="card p-3 exercise">
+              <h5>2. Suma de dos números</h5>
+              <div class="row g-2">
+                <div class="col">
+                  <input id="sal2_a" type="number" class="form-control" placeholder="Número 1">
+                </div>
+                <div class="col">
+                  <input id="sal2_b" type="number" class="form-control" placeholder="Número 2">
+                </div>
+                <div class="col-auto">
+                  <button class="btn btn-success btn-run" onclick="sal2_sumar()">Sumar</button>
+                </div>
+              </div>
+              <div class="mt-2 output" id="sal2_out"></div>
+            </div>
+
+            <!-- Ejercicio 3: pedir nombre y saludar (sin alert) -->
+            <div class="card p-3 exercise">
+              <h5>3. Pedir nombre y saludar</h5>
+              <div class="input-group">
+                <input id="sal3_name" class="form-control" placeholder="Ingresa tu nombre (ej. Gilmar)">
+                <button class="btn btn-primary" onclick="sal3_saludar()">Saludar</button>
+              </div>
+              <div class="mt-2 output" id="sal3_out"></div>
+            </div>
+
+            <!-- Ejercicio 4: mostrar variable en pantalla -->
+            <div class="card p-3 exercise">
+              <h5>4. Mostrar valor de variable</h5>
+              <div class="mb-2"><input id="sal4_var" class="form-control" placeholder="Escribe un valor"></div>
+              <button class="btn btn-secondary" onclick="sal4_mostrar()">Mostrar</button>
+              <div class="mt-2 output" id="sal4_out"></div>
+            </div>
+
+            <!-- Ejercicio 5: fecha actual -->
+            <div class="card p-3 exercise">
+              <h5>5. Fecha actual</h5>
+              <button class="btn btn-info" onclick="sal5_fecha()">Mostrar fecha y hora</button>
+              <div class="mt-2 output" id="sal5_out"></div>
+            </div>
+
+            <!-- Ejercicio 6: Hola Mundo (document.write replaced by in-page) -->
+            <div class="card p-3 exercise">
+              <h5>6. Hola Mundo</h5>
+              <div class="small-muted">Muestra "Hola, Mundo" dentro de la página</div>
+              <button class="btn btn-dark mt-2" onclick="sal6_holamundo()">Mostrar Hola Mundo</button>
+              <div class="mt-2 output" id="sal6_out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- ================= VARIABLES ================= -->
+      <div class="tab-pane fade" id="variables">
+        <h4 class="group-title">Variables</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Nombre, edad y ciudad (mostrar)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="var1_nombre" class="form-control" placeholder="Nombre"></div>
+            <div class="col"><input id="var1_edad" type="number" class="form-control" placeholder="Edad"></div>
+            <div class="col"><input id="var1_ciudad" class="form-control" placeholder="Ciudad"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="var1_mostrar()">Mostrar</button></div>
+          </div>
+          <div class="mt-2 output" id="var1_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Valor de PI</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary" onclick="var2_pi()">Mostrar PI (3.1416)</button>
+            <div class="output flex-grow-1" id="var2_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Número + String en una línea</h5>
+          <div class="row g-2">
+            <div class="col"><input id="var3_num" type="number" class="form-control" placeholder="Número"></div>
+            <div class="col"><input id="var3_str" class="form-control" placeholder="Texto"></div>
+            <div class="col-auto"><button class="btn btn-success" onclick="var3_combo()">Mostrar</button></div>
+          </div>
+          <div class="mt-2 output" id="var3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Multiplicar dos números y guardar en variable</h5>
+          <div class="row g-2">
+            <div class="col"><input id="var4_a" type="number" class="form-control" placeholder="A"></div>
+            <div class="col"><input id="var4_b" type="number" class="form-control" placeholder="B"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="var4_mult()">Calcular</button></div>
+          </div>
+          <div class="mt-2 output" id="var4_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Pedir edad y mostrar "Tienes [edad] años"</h5>
+          <div class="row g-2 align-items-center">
+            <div class="col"><input id="var5_edad" type="number" class="form-control" placeholder="Edad"></div>
+            <div class="col-auto"><button class="btn btn-warning" onclick="var5_edad()">Mostrar</button></div>
+          </div>
+          <div class="mt-2 output" id="var5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Nombre + Apellido (mostrar completo)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="var6_nom" class="form-control" placeholder="Nombre (ej. Erick)"></div>
+            <div class="col"><input id="var6_ape" class="form-control" placeholder="Apellido"></div>
+            <div class="col-auto"><button class="btn btn-success" onclick="var6_full()">Mostrar</button></div>
+          </div>
+          <div class="mt-2 output" id="var6_out"></div>
+        </div>
+      </div>
+
+      <!-- ================= FUNCIONES ================= -->
+      <div class="tab-pane fade" id="funciones">
+        <h4 class="group-title">Funciones</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Función suma (retorna resultado)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="fn1_a" type="number" class="form-control" placeholder="A"></div>
+            <div class="col"><input id="fn1_b" type="number" class="form-control" placeholder="B"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="fn1_suma()">Calcular</button></div>
+          </div>
+          <div class="mt-2 output" id="fn1_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Función que saluda en consola (ahora en pantalla)</h5>
+          <div class="input-group">
+            <input id="fn2_name" class="form-control" placeholder="Nombre">
+            <button class="btn btn-success" onclick="fn2_saludo()">Mostrar saludo</button>
+          </div>
+          <div class="mt-2 output" id="fn2_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Área de círculo</h5>
+          <div class="row g-2">
+            <div class="col"><input id="fn3_r" type="number" class="form-control" placeholder="Radio"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="fn3_area()">Calcular</button></div>
+          </div>
+          <div class="mt-2 output" id="fn3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Retornar mayor de dos</h5>
+          <div class="row g-2">
+            <div class="col"><input id="fn4_x" type="number" class="form-control" placeholder="X"></div>
+            <div class="col"><input id="fn4_y" type="number" class="form-control" placeholder="Y"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="fn4_mayor()">Cuál es mayor</button></div>
+          </div>
+          <div class="mt-2 output" id="fn4_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Par o impar (retorna true/false)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="fn5_n" type="number" class="form-control" placeholder="Número"></div>
+            <div class="col-auto"><button class="btn btn-warning" onclick="fn5_par()">Verificar</button></div>
+          </div>
+          <div class="mt-2 output" id="fn5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Promedio de array</h5>
+          <div class="small-muted">Ingresa números separados por comas (ej: 5,7,10)</div>
+          <div class="input-group mt-2">
+            <input id="fn6_list" class="form-control" placeholder="5,7,10,3">
+            <button class="btn btn-primary" onclick="fn6_promedio()">Calcular</button>
+          </div>
+          <div class="mt-2 output" id="fn6_out"></div>
+        </div>
+
+      </div>
+
+      <!-- ================= CONDICIONALES ================= -->
+      <div class="tab-pane fade" id="condicionales">
+        <h4 class="group-title">Estructuras condicionales</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Calificación aprobado (>=60)</h5>
+          <div class="input-group">
+            <input id="c1_grade" type="number" class="form-control" placeholder="Calificación (0-100)">
+            <button class="btn btn-primary" onclick="c1_aprobado()">Ver</button>
+          </div>
+          <div class="mt-2 output" id="c1_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Positivo, negativo o cero</h5>
+          <div class="input-group">
+            <input id="c2_num" type="number" class="form-control" placeholder="Número">
+            <button class="btn btn-secondary" onclick="c2_posneg()">Ver</button>
+          </div>
+          <div class="mt-2 output" id="c2_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Día de la semana (1-7)</h5>
+          <div class="input-group">
+            <input id="c3_dia" type="number" min="1" max="7" class="form-control" placeholder="1-7">
+            <button class="btn btn-primary" onclick="c3_diaSemana()">Mostrar</button>
+          </div>
+          <div class="mt-2 output" id="c3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Ternario: cuál es mayor</h5>
+          <div class="row g-2">
+            <div class="col"><input id="c4_a" type="number" class="form-control" placeholder="A"></div>
+            <div class="col"><input id="c4_b" type="number" class="form-control" placeholder="B"></div>
+            <div class="col-auto"><button class="btn btn-warning" onclick="c4_ternario()">Comparar</button></div>
+          </div>
+          <div class="mt-2 output" id="c4_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Mayor de edad (if else)</h5>
+          <div class="input-group">
+            <input id="c5_edad" type="number" class="form-control" placeholder="Edad">
+            <button class="btn btn-secondary" onclick="c5_mayorEdad()">Ver</button>
+          </div>
+          <div class="mt-2 output" id="c5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Divisible por 3, 5 o ambos (switch)</h5>
+          <div class="input-group">
+            <input id="c6_n" type="number" class="form-control" placeholder="Número">
+            <button class="btn btn-primary" onclick="c6_divisible()">Ver</button>
+          </div>
+          <div class="mt-2 output" id="c6_out"></div>
+        </div>
+
+      </div>
+
+      <!-- ================= CICLOS ================= -->
+      <div class="tab-pane fade" id="ciclos">
+        <h4 class="group-title">Ciclos</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Mostrar 1 a 10 (for)</h5>
+          <button class="btn btn-primary" onclick="cy1_1a10()">Mostrar</button>
+          <div class="mt-2 output" id="cy1_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Sumar 1 a 100 (while)</h5>
+          <button class="btn btn-success" onclick="cy2_sum100()">Sumar</button>
+          <div class="mt-2 output" id="cy2_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Tabla de multiplicar (for)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="cy3_n" type="number" class="form-control" placeholder="Número"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="cy3_tabla()">Generar</button></div>
+          </div>
+          <div class="mt-2 output" id="cy3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Primeros 10 pares (while)</h5>
+          <button class="btn btn-info" onclick="cy4_pares()">Mostrar</button>
+          <div class="mt-2 output" id="cy4_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Pedir números hasta negativo (do while)</h5>
+          <div class="small-muted">Ingresa números separados por comas, la función detectará el primer negativo y parará (simulación).</div>
+          <div class="input-group mt-2">
+            <input id="cy5_list" class="form-control" placeholder="5,3,7,-1,9">
+            <button class="btn btn-warning" onclick="cy5_dowhile()">Procesar</button>
+          </div>
+          <div class="mt-2 output" id="cy5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Contar 'a' en palabra</h5>
+          <div class="input-group">
+            <input id="cy6_word" class="form-control" placeholder="Escribe una palabra">
+            <button class="btn btn-secondary" onclick="cy6_countA()">Contar</button>
+          </div>
+          <div class="mt-2 output" id="cy6_out"></div>
+        </div>
+      </div>
+
+      <!-- ================= OBJETOS ================= -->
+      <div class="tab-pane fade" id="objetos">
+        <h4 class="group-title">Objetos</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Objeto persona</h5>
+          <p class="small-muted">Creamos un objeto con los campos nombre, edad y ciudad y lo mostramos.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="obj1_persona()">Crear (Nahum)</button>
+            <div class="output flex-grow-1" id="obj1_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Objeto carro con método</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-success" onclick="obj2_carro()">Mostrar carro</button>
+            <div class="output flex-grow-1" id="obj2_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Rectángulo (area)</h5>
+          <div class="row g-2">
+            <div class="col"><input id="obj3_w" type="number" class="form-control" placeholder="Ancho"></div>
+            <div class="col"><input id="obj3_h" type="number" class="form-control" placeholder="Alto"></div>
+            <div class="col-auto"><button class="btn btn-primary" onclick="obj3_area()">Calcular</button></div>
+          </div>
+          <div class="mt-2 output" id="obj3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Libro con método descripción</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning" onclick="obj4_libro()">Mostrar libro</button>
+            <div class="output flex-grow-1" id="obj4_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Usuario que verifica contraseña</h5>
+          <div class="input-group">
+            <input id="obj5_pass" class="form-control" placeholder="Ingresa contraseña (prueba: 123456)">
+            <button class="btn btn-primary" onclick="obj5_check()">Verificar</button>
+          </div>
+          <div class="mt-2 output" id="obj5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Gato: nombre y edad</h5>
+          <div class="input-group">
+            <input id="obj6_name" class="form-control" placeholder="Nombre del gato (ej. Bigotes)">
+            <input id="obj6_age" type="number" class="form-control" placeholder="Edad">
+            <button class="btn btn-secondary" onclick="obj6_gato()">Mostrar</button>
+          </div>
+          <div class="mt-2 output" id="obj6_out"></div>
+        </div>
+      </div>
+
+      <!-- ================= ARRAYS ================= -->
+      <div class="tab-pane fade" id="arrays">
+        <h4 class="group-title">Arrays</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Array con 5 números</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="arr1_example()">Mostrar 1° y último</button>
+            <div class="output flex-grow-1" id="arr1_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Array de ciudades</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-success" onclick="arr2_ciudades()">Mostrar 2° ciudad</button>
+            <div class="output flex-grow-1" id="arr2_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Pedir 5 números y mostrar suma</h5>
+          <div class="small-muted">Ingresa 5 números separados por comas</div>
+          <div class="input-group mt-2">
+            <input id="arr3_list" class="form-control" placeholder="1,2,3,4,5">
+            <button class="btn btn-primary" onclick="arr3_sum()">Sumar</button>
+          </div>
+          <div class="mt-2 output" id="arr3_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Recorrer array de 5 palabras</h5>
+          <div class="input-group">
+            <input id="arr4_words" class="form-control" placeholder="p1,p2,p3,p4,p5">
+            <button class="btn btn-secondary" onclick="arr4_recorrer()">Mostrar</button>
+          </div>
+          <div class="mt-2 output" id="arr4_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Pedir 5 nombres y guardar en array</h5>
+          <div class="input-group">
+            <input id="arr5_names" class="form-control" placeholder="Nahum,Gilmar,Erick,X,Y">
+            <button class="btn btn-primary" onclick="arr5_collect()">Guardar</button>
+          </div>
+          <div class="mt-2 output" id="arr5_out"></div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Pedir 10 números y contar >50</h5>
+          <div class="input-group">
+            <input id="arr6_list" class="form-control" placeholder="10,55,70,12,... (10 números)">
+            <button class="btn btn-warning" onclick="arr6_count()">Contar</button>
+          </div>
+          <div class="mt-2 output" id="arr6_out"></div>
+        </div>
+      </div>
+
+      <!-- ================= ARRAYS DE OBJETOS ================= -->
+      <div class="tab-pane fade" id="arrays_obj">
+        <h4 class="group-title">Arrays de objetos</h4>
+
+        <div class="card p-3 exercise">
+          <h5>1. Array con 3 personas</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="ao1_personas()">Mostrar nombres</button>
+            <div class="output flex-grow-1" id="ao1_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>2. Array de carro (mostrar modelos)</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-success" onclick="ao2_carro()">Mostrar modelos</button>
+            <div class="output flex-grow-1" id="ao2_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>3. Productos con precio > 100</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="ao3_productos()">Filtrar</button>
+            <div class="output flex-grow-1" id="ao3_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>4. Alumnos aprobados (nota >=60)</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning" onclick="ao4_alumnos()">Mostrar aprobados</button>
+            <div class="output flex-grow-1" id="ao4_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>5. Array de libros — mostrar títulos</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-secondary" onclick="ao5_libros()">Mostrar títulos</button>
+            <div class="output flex-grow-1" id="ao5_out"></div>
+          </div>
+        </div>
+
+        <div class="card p-3 exercise">
+          <h5>6. Películas — descripción breve</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" onclick="ao6_peliculas()">Describir</button>
+            <div class="output flex-grow-1" id="ao6_out"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      Hoja de trabajo Cristian Sahón, 24489, técnico en Informática
+
+    </footer>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ================= SALIDAS ================= */
+    function sal1_bienvenida(){
+      const name = document.getElementById('sal1_name').value || 'Estudiante';
+      document.getElementById('sal1_out').innerHTML = `<strong>¡Bienvenido, ${escapeHtml(name)}!</strong>`;
+    }
+    function sal2_sumar(){
+      const a = parseFloat(document.getElementById('sal2_a').value) || 0;
+      const b = parseFloat(document.getElementById('sal2_b').value) || 0;
+      document.getElementById('sal2_out').textContent = `${a} + ${b} = ${a + b}`;
+    }
+    function sal3_saludar(){
+      const name = document.getElementById('sal3_name').value || 'Amig@';
+      document.getElementById('sal3_out').innerHTML = `Hola <strong>${escapeHtml(name)}</strong>, ¡qué bueno verte!`;
+    }
+    function sal4_mostrar(){
+      const v = document.getElementById('sal4_var').value;
+      document.getElementById('sal4_out').textContent = `Valor: ${v}`;
+    }
+    function sal5_fecha(){
+      const d = new Date();
+      document.getElementById('sal5_out').textContent = d.toString();
+    }
+    function sal6_holamundo(){
+      document.getElementById('sal6_out').innerHTML = `<strong>Hola, Mundo</strong>`;
+    }
+
+    /* ================= VARIABLES ================= */
+    function var1_mostrar(){
+      const n=document.getElementById('var1_nombre').value||'Anónimo';
+      const e=document.getElementById('var1_edad').value||'--';
+      const c=document.getElementById('var1_ciudad').value||'--';
+      document.getElementById('var1_out').textContent = `Nombre: ${n} | Edad: ${e} | Ciudad: ${c}`;
+    }
+    function var2_pi(){
+      document.getElementById('var2_out').textContent = 'PI = ' + (3.1416);
+    }
+    function var3_combo(){
+      const num = document.getElementById('var3_num').value;
+      const str = document.getElementById('var3_str').value;
+      document.getElementById('var3_out').textContent = `${num} ${str}`;
+    }
+    function var4_mult(){
+      const a = parseFloat(document.getElementById('var4_a').value) || 0;
+      const b = parseFloat(document.getElementById('var4_b').value) || 0;
+      const res = a * b;
+      document.getElementById('var4_out').textContent = `Resultado: ${res}`;
+    }
+    function var5_edad(){
+      const e = document.getElementById('var5_edad').value;
+      document.getElementById('var5_out').textContent = `Tienes ${e} años`;
+    }
+    function var6_full(){
+      const n = document.getElementById('var6_nom').value || '';
+      const a = document.getElementById('var6_ape').value || '';
+      document.getElementById('var6_out').textContent = `Nombre completo: ${n} ${a}`;
+    }
+
+    /* ================= FUNCIONES ================= */
+    function fn1_suma(){
+      const a = parseFloat(document.getElementById('fn1_a').value) || 0;
+      const b = parseFloat(document.getElementById('fn1_b').value) || 0;
+      document.getElementById('fn1_out').textContent = `Suma = ${sum(a,b)}`;
+    }
+    function sum(x,y){ return x+y; }
+
+    function fn2_saludo(){
+      const n = document.getElementById('fn2_name').value || 'Estudiante';
+      document.getElementById('fn2_out').innerHTML = `¡Hola, <strong>${escapeHtml(n)}</strong>!`;
+    }
+
+    function fn3_area(){
+      const r = parseFloat(document.getElementById('fn3_r').value) || 0;
+      const area = Math.PI * r * r;
+      document.getElementById('fn3_out').textContent = `Área = ${area.toFixed(4)}`;
+    }
+
+    function fn4_mayor(){
+      const x = parseFloat(document.getElementById('fn4_x').value) || 0;
+      const y = parseFloat(document.getElementById('fn4_y').value) || 0;
+      document.getElementById('fn4_out').textContent = `Mayor: ${ (x>y)? x : y }`;
+    }
+
+    function fn5_par(){
+      const n = parseInt(document.getElementById('fn5_n').value) || 0;
+      const r = (n % 2 === 0);
+      document.getElementById('fn5_out').textContent = `${n} es ${r ? 'par (true)' : 'impar (false)'}`;
+    }
+
+    function fn6_promedio(){
+      const txt = document.getElementById('fn6_list').value;
+      const arr = txt.split(',').map(s=>parseFloat(s.trim())).filter(v=>!isNaN(v));
+      if(arr.length===0){ document.getElementById('fn6_out').textContent = 'Ingresa números válidos'; return; }
+      const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+      document.getElementById('fn6_out').textContent = `Promedio = ${avg}`;
+    }
+
+    /* ================= CONDICIONALES ================= */
+    function c1_aprobado(){
+      const g = parseFloat(document.getElementById('c1_grade').value) || 0;
+      const res = g >= 60 ? 'Aprobado' : 'Reprobado';
+      document.getElementById('c1_out').textContent = `Calificación: ${g} — ${res}`;
+    }
+    function c2_posneg(){
+      const n = parseFloat(document.getElementById('c2_num').value) || 0;
+      const res = n>0? 'Positivo' : (n<0 ? 'Negativo' : 'Cero');
+      document.getElementById('c2_out').textContent = res;
+    }
+    function c3_diaSemana(){
+      const n = parseInt(document.getElementById('c3_dia').value);
+      const dias = ["", "Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+      const r = (n>=1 && n<=7) ? dias[n] : 'Valor fuera de rango';
+      document.getElementById('c3_out').textContent = r;
+    }
+    function c4_ternario(){
+      const a = parseFloat(document.getElementById('c4_a').value) || 0;
+      const b = parseFloat(document.getElementById('c4_b').value) || 0;
+      document.getElementById('c4_out').textContent = (a > b) ? `${a} es mayor` : (a < b ? `${b} es mayor` : 'Iguales');
+    }
+    function c5_mayorEdad(){
+      const e = parseInt(document.getElementById('c5_edad').value) || 0;
+      document.getElementById('c5_out').textContent = e >= 18 ? 'Mayor de edad' : 'Menor de edad';
+    }
+    function c6_divisible(){
+      const n = parseInt(document.getElementById('c6_n').value) || 0;
+      let key = 0; // 0 nada, 1 solo 3, 2 solo 5, 3 ambos
+      if(n % 3 === 0) key += 1;
+      if(n % 5 === 0) key += 2;
+      let msg = '';
+      switch(key){
+        case 1: msg = 'Divisible por 3'; break;
+        case 2: msg = 'Divisible por 5'; break;
+        case 3: msg = 'Divisible por 3 y 5'; break;
+        default: msg = 'No es divisible por 3 ni por 5';
+      }
+      document.getElementById('c6_out').textContent = msg;
+    }
+
+    /* ================= CICLOS ================= */
+    function cy1_1a10(){
+      let r = [];
+      for(let i=1;i<=10;i++) r.push(i);
+      document.getElementById('cy1_out').textContent = r.join(', ');
+    }
+    function cy2_sum100(){
+      let i=1, sum=0;
+      while(i<=100){ sum += i; i++; }
+      document.getElementById('cy2_out').textContent = `Suma 1..100 = ${sum}`;
+    }
+    function cy3_tabla(){
+      const n=parseInt(document.getElementById('cy3_n').value) || 0;
+      let rows=[];
+      for(let i=1;i<=12;i++) rows.push(`${n} x ${i} = ${n*i}`);
+      document.getElementById('cy3_out').innerHTML = '<pre>'+rows.join('\n')+'</pre>';
+    }
+    function cy4_pares(){
+      let res=[]; let i=2; while(res.length<10){ res.push(i); i+=2; }
+      document.getElementById('cy4_out').textContent = res.join(', ');
+    }
+    function cy5_dowhile(){
+      const list = (document.getElementById('cy5_list').value || '').split(',').map(s=>parseFloat(s.trim())).filter(v=>!isNaN(v));
+      let i=0; let out=[];
+      do{
+        if(i>=list.length) break;
+        out.push(list[i]);
+        if(list[i] < 0) break;
+        i++;
+      } while(true);
+      document.getElementById('cy5_out').textContent = 'Procesados: ' + out.join(', ');
+    }
+    function cy6_countA(){
+      const w = (document.getElementById('cy6_word').value || '').toLowerCase();
+      let count = 0;
+      for(let ch of w) if(ch === 'a') count++;
+      document.getElementById('cy6_out').textContent = `La letra 'a' aparece ${count} veces.`;
+    }
+
+    /* ================= OBJETOS ================= */
+    function obj1_persona(){
+      const persona = { nombre: 'Nahum', edad: 20, ciudad: 'Panajachel' };
+      document.getElementById('obj1_out').textContent = `Nombre: ${persona.nombre} | Edad: ${persona.edad} | Ciudad: ${persona.ciudad}`;
+    }
+    function obj2_carro(){
+      const carro = { marca: 'Toyota', modelo: 'Corolla', año: 2018, descripcion(){ return `${this.marca} ${this.modelo} (${this.año})`; } };
+      document.getElementById('obj2_out').textContent = carro.descripcion();
+    }
+    function obj3_area(){
+      const w = parseFloat(document.getElementById('obj3_w').value) || 0;
+      const h = parseFloat(document.getElementById('obj3_h').value) || 0;
+      const rect = { ancho: w, alto: h, area(){ return this.ancho * this.alto; } };
+      document.getElementById('obj3_out').textContent = `Área: ${rect.area()}`;
+    }
+    function obj4_libro(){
+      const libro = { titulo: 'Programación básica', autor: 'Inge Tulio', año: 2025,descripcion(){ return `${this.titulo} — ${this.autor} (${this.año})`; } };
+      document.getElementById('obj4_out').textContent = libro.descripcion();
+    }
+    function obj5_check(){
+      const input = document.getElementById('obj5_pass').value || '';
+      const usuario = { nombre: 'Alumno', contraseña: '123456', verificar(pass){ return pass === this.contraseña; } };
+      document.getElementById('obj5_out').textContent = usuario.verificar(input) ? 'Contraseña correcta' : 'Contraseña incorrecta';
+    }
+    function obj6_gato(){
+      const name = document.getElementById('obj6_name').value || 'Gatito';
+      const age = parseInt(document.getElementById('obj6_age').value) || 0;
+      const gato = { nombre: name, edad: age, info(){ return `${this.nombre} tiene ${this.edad} años`; } };
+      document.getElementById('obj6_out').textContent = gato.info();
+    }
+
+    /* ================= ARRAYS ================= */
+    function arr1_example(){
+      const arr=[10,20,30,40,50];
+      document.getElementById('arr1_out').textContent = `Primero: ${arr[0]} | Último: ${arr[arr.length-1]}`;
+    }
+    function arr2_ciudades(){
+      const arr=['Ciudad1','Ciudad2','Ciudad3','Ciudad4','Ciudad5'];
+      document.getElementById('arr2_out').textContent = `Segunda ciudad: ${arr[1]}`;
+    }
+    function arr3_sum(){
+      const list = (document.getElementById('arr3_list').value || '').split(',').map(s=>parseFloat(s.trim())).filter(v=>!isNaN(v));
+      const sum = list.reduce((a,b)=>a+b,0);
+      document.getElementById('arr3_out').textContent = `Suma = ${sum}`;
+    }
+    function arr4_recorrer(){
+      const words = (document.getElementById('arr4_words').value || '').split(',').map(s=>s.trim()).filter(Boolean);
+      document.getElementById('arr4_out').innerHTML = words.map((w,i)=>`${i+1}. ${escapeHtml(w)}`).join('<br>');
+    }
+    function arr5_collect(){
+      const names = (document.getElementById('arr5_names').value || '').split(',').map(s=>s.trim()).filter(Boolean);
+      document.getElementById('arr5_out').textContent = `Array: [${names.join(', ')}]`;
+    }
+    function arr6_count(){
+      const nums = (document.getElementById('arr6_list').value || '').split(',').map(s=>parseFloat(s.trim())).filter(v=>!isNaN(v));
+      const count = nums.filter(n=>n>50).length;
+      document.getElementById('arr6_out').textContent = `Números > 50: ${count}`;
+    }
+
+    /* ================= ARRAYS DE OBJETOS ================= */
+    function ao1_personas(){
+      const personas = [{nombre:'Nahum',edad:19},{nombre:'Gilmar',edad:20},{nombre:'Erick',edad:21}];
+      document.getElementById('ao1_out').textContent = personas.map(p=>p.nombre).join(', ');
+    }
+    function ao2_carro(){
+      const carro = [{marca:'Nissan',modelo:'Sentra'},{marca:'Ford',modelo:'Fiesta'},{marca:'Honda',modelo:'Civic'}];
+      document.getElementById('ao2_out').textContent = carro.map(c=>c.modelo).join(', ');
+    }
+    function ao3_productos(){
+      const productos = [{nombre:'A',precio:50},{nombre:'B',precio:120},{nombre:'C',precio:200}];
+      const filtrado = productos.filter(p=>p.precio>100).map(p=>p.nombre + '($' + p.precio + ')');
+      document.getElementById('ao3_out').textContent = filtrado.join(', ');
+    }
+    function ao4_alumnos(){
+      const alumnos=[{nombre:'A',nota:70},{nombre:'B',nota:50},{nombre:'C',nota:85}];
+      const aprobados = alumnos.filter(a=>a.nota>=60).map(a=>a.nombre);
+      document.getElementById('ao4_out').textContent = aprobados.join(', ');
+    }
+    function ao5_libros(){
+      const libros=[{titulo:'Libro1'},{titulo:'Libro2'},{titulo:'Libro3'}];
+      document.getElementById('ao5_out').textContent = libros.map(l=>l.titulo).join(', ');
+    }
+    function ao6_peliculas(){
+      const pelis=[{titulo:'P1',director:'D1',año:2010},{titulo:'P2',director:'D2',año:2015}];
+      document.getElementById('ao6_out').innerHTML = pelis.map(p=>`${p.titulo} — ${p.director} (${p.año})`).join('<br>');
+    }
+
+    /* ================= UTILS ================= */
+    function escapeHtml(unsafe){
+      return (''+unsafe).replace(/[&<>"'`=\/]/g, function(s) {
+        return {
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/': '&#x2F;',
+          '`': '&#x60;', '=': '&#x3D;'
+        }[s];
+      });
+    }
+  </script>
+
+</body>
+</html>
